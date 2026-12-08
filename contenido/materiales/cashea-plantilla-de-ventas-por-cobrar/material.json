@@ -1,0 +1,355 @@
+{
+  "contenido": {
+    "id": "2026-10-31-2",
+    "version": 1,
+    "guion_hash": "sha256:2d254e871eb1d9368d42e1d3c277293b603fae64957fac012c7a6fe260c571dd",
+    "generado": "2026-12-07T18:51:26Z",
+    "verificado": "2026-12-07",
+    "formato": "plantilla",
+    "promesa": "la plantilla para llevar tus ventas con Cashea aunque no tengas sistema",
+    "palabra": "CONCILIAR",
+    "nombre_pdf": "cashea-plantilla-de-ventas-por-cobrar",
+    "portada": {
+      "titulo": "Lo que Cashea te debe",
+      "acento": "la plantilla para no perderle el rastro",
+      "subtitulo": "Las columnas, las fórmulas y el cierre de caja para llevar tus ventas con Cashea en una hoja, sin sistema y sin que el día te dé más plata de la que hay.",
+      "herramientas": [
+        "cashea",
+        "googlesheets"
+      ]
+    },
+    "te_llevas": {
+      "puntos": [
+        "Las **nueve columnas** de la hoja, con qué va en cada una.",
+        "Las **fórmulas** del por cobrar y del total que Cashea te debe.",
+        "La rutina de **conciliación** semanal contra el portal de aliados."
+      ],
+      "tiempo": "20 minutos",
+      "empieza_por": "La tabla de columnas de la sección 02"
+    },
+    "secciones": [
+      {
+        "id": "s1",
+        "titulo": "Separa la inicial de lo financiado",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "De cada venta con Cashea anota **dos números distintos**: lo que entró a tu caja y lo que Cashea financia."
+          },
+          {
+            "tipo": "comparativa",
+            "columnas": [
+              "Nivel del cliente",
+              "Inicial en tu caja",
+              "Lo financia Cashea"
+            ],
+            "filas": [
+              [
+                "Nivel 1 · Semilla",
+                "Desde 60%",
+                "Hasta 40%"
+              ],
+              [
+                "Nivel 2 · Raíz",
+                "Desde 50%",
+                "Hasta 50%"
+              ],
+              [
+                "Nivel 3 a 6",
+                "Desde 40%",
+                "Hasta 60%"
+              ]
+            ],
+            "fuente": "f1"
+          },
+          {
+            "tipo": "dato",
+            "valor": "60%",
+            "texto": "es la inicial del Nivel 1, y baja a 50% y 40% según el nivel. No lo asumas: anota la inicial que de verdad cobraste.",
+            "fuente": "f1"
+          },
+          {
+            "tipo": "micro",
+            "texto": "Agarra tu última venta con Cashea y escribe esos dos números por separado."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "titulo": "Las nueve columnas de la plantilla",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Abre una hoja de cálculo y crea estas nueve columnas. Una fila por venta."
+          },
+          {
+            "tipo": "comparativa",
+            "columnas": [
+              "Columna",
+              "Qué escribes"
+            ],
+            "filas": [
+              [
+                "A · Fecha",
+                "El día de la venta"
+              ],
+              [
+                "B · Orden",
+                "El número de orden de Cashea"
+              ],
+              [
+                "C · Cliente",
+                "Nombre o cédula"
+              ],
+              [
+                "D · Total",
+                "El precio completo"
+              ],
+              [
+                "E · Inicial",
+                "Lo que pagó en tu caja"
+              ],
+              [
+                "F · Por cobrar",
+                "Total menos inicial"
+              ],
+              [
+                "G · Estado",
+                "Pendiente, Cobrada o Anulada"
+              ],
+              [
+                "H · Cobrada el",
+                "El día del depósito"
+              ],
+              [
+                "I · Comisión",
+                "Lo que Cashea descuenta"
+              ]
+            ]
+          },
+          {
+            "tipo": "pagina"
+          },
+          {
+            "tipo": "prompt",
+            "titulo": "Que te la arme la IA",
+            "texto": "Arma una hoja de cálculo para llevar las ventas de mi tienda con Cashea.\nUna fila por venta, con estas columnas: fecha, orden, cliente, total, inicial, por cobrar, estado, cobrada el, comisión.\nPor cobrar se calcula solo: total menos inicial.\nEstado solo puede ser Pendiente, Cobrada o Anulada, con lista desplegable.\nArriba pon tres totales: cobrado del mes, pendiente por cobrar y comisión del mes.\nMi comisión es de {{tu porcentaje}} por ciento.\nPinta de rojo las filas que lleven más de {{los días}} días en Pendiente.\nDame el archivo listo para descargar y dime en qué celda va cada fórmula."
+          },
+          {
+            "tipo": "ojo",
+            "texto": "una venta anulada no se borra: se marca «Anulada». Si borras la fila, el número de orden desaparece y al conciliar no sabes qué pasó con ella."
+          },
+          {
+            "tipo": "micro",
+            "texto": "Crea la hoja hoy con las nueve columnas vacías. Llenarla ya es trabajo de mañana."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "titulo": "Las fórmulas que la hacen sola",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Pega estas tres fórmulas y la hoja te dice sola cuánto te deben."
+          },
+          {
+            "tipo": "pasos",
+            "items": [
+              {
+                "texto": "En **F2**, resta la inicial al total y arrastra hasta abajo.",
+                "codigo": "=D2-E2"
+              },
+              {
+                "texto": "En una celda aparte, suma solo lo que sigue en Pendiente.",
+                "codigo": "=SUMAR.SI(G:G;\"Pendiente\";F:F)"
+              },
+              {
+                "texto": "En **I2**, aplica sobre el total el porcentaje de tu contrato.",
+                "codigo": "=D2*5%"
+              }
+            ],
+            "fuente": "f7"
+          },
+          {
+            "tipo": "micro",
+            "texto": "Copia la primera fórmula. Con esa sola ya sabes cuánto te deben. Si tu hoja está en inglés, la segunda es SUMIF y lleva comas."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "titulo": "El cierre de caja que no miente",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Al cerrar el día suma **solo la columna Inicial**. Lo financiado todavía no es efectivo."
+          },
+          {
+            "tipo": "dato",
+            "valor": "14 días",
+            "texto": "pasan entre una cuota y la siguiente: lo financiado te entra semanas después, no hoy.",
+            "fuente": "f2"
+          },
+          {
+            "tipo": "ejemplo",
+            "titulo": "Tres ventas de 300 $ a mitad de inicial",
+            "etiquetas": [
+              "Como se anota casi siempre",
+              "Como queda con la plantilla"
+            ],
+            "antes": "Caja del día: 900 $. Cuadra con las facturas, pero en la gaveta hay 450 $.",
+            "despues": "Caja: 450 $. Por cobrar a Cashea: 450 $. Los dos dicen la verdad."
+          },
+          {
+            "tipo": "checklist",
+            "items": [
+              "La columna Inicial cuadra con lo que hay en la gaveta.",
+              "Ninguna venta quedó sin número de orden."
+            ]
+          },
+          {
+            "tipo": "micro",
+            "texto": "Haz el cierre de hoy con las dos sumas separadas."
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "titulo": "Concilia cada semana con el portal",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Una vez por semana abre el Portal Web de Aliados y marca lo que ya te pagaron."
+          },
+          {
+            "tipo": "pasos",
+            "items": [
+              {
+                "texto": "En el portal, baja en CSV el historial de pagos de Cashea a tu comercio."
+              },
+              {
+                "texto": "Busca cada orden en tu hoja: ponle **Cobrada**, la fecha y la comisión."
+              },
+              {
+                "texto": "Lo que siga en **Pendiente** con semanas encima es tu lista de reclamos."
+              }
+            ],
+            "fuente": "f6"
+          },
+          {
+            "tipo": "dato",
+            "valor": "2% a 5%",
+            "texto": "te descuenta Cashea de cada venta por el servicio tecnológico, más 2% a 4% por adelantarte las cuotas. Ese es el número de la columna I.",
+            "fuente": "f4"
+          },
+          {
+            "tipo": "pagina"
+          },
+          {
+            "tipo": "captura",
+            "archivo": "cashea-portal-aliados.png",
+            "pie": "El Portal Web de Aliados: de ahí sale el historial que vas a conciliar.",
+            "fuente": "f6"
+          },
+          {
+            "tipo": "micro",
+            "texto": "Baja el CSV de esta semana y concilia aunque sean cinco órdenes."
+          }
+        ]
+      }
+    ],
+    "despues": {
+      "titulo": "Cuando la hoja ya no da abasto",
+      "texto": "La hoja aguanta hasta el día en que entran veinte ventas con Cashea y quien cobra no eres tú.\n\nAhí empieza lo otro: que el número de orden se escriba una sola vez, que el por cobrar se calcule en el momento de la venta, que el cierre de caja nunca cuente a Cashea como efectivo y que al marcar una orden como cobrada se actualice todo solo.\n\nEso ya no es una hoja. Es el sistema de la tienda."
+    },
+    "cierre": {
+      "titulo": "¿Lo quieres funcionando en tu negocio?",
+      "texto": "Agenda una llamada, me cuentas cómo cobra tu tienda hoy y salimos con el plan de qué automatizar primero."
+    }
+  },
+  "fuentes": [
+    {
+      "id": "f1",
+      "titulo": "Cashea — Proceso de Compra y de Pago Inicial",
+      "url": "https://www.cashea.app/preguntas-frecuentes/c/proceso-de-compra-y-de-pago-inicial",
+      "dato": "El porcentaje de la inicial depende del nivel del cliente: Nivel 1 desde 60%, Nivel 2 desde 50%, Nivel 3 en adelante desde 40%",
+      "cita": "Nivel 1 - Semilla: Pago inicial desde el 60%",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f2",
+      "titulo": "Cashea — ¿Cómo funciona el pago inicial?",
+      "url": "https://intercom.help/cashea/es/articles/6198516-como-funciona-el-pago-inicial",
+      "dato": "La inicial se paga una sola vez al momento de la compra y las cuotas se pagan cada 14 días, iguales y sin interés",
+      "cita": "Cada compra con Cashea tiene un pago inicial y un plan de cuotas iguales sin interés que pagas cada 14 días.",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f3",
+      "titulo": "Cashea — Pago de Cuotas",
+      "url": "https://www.cashea.app/preguntas-frecuentes/c/pago-de-cuotas",
+      "dato": "El número de cuotas no lo elige el cliente: cambia según el producto, así que el calendario de cobro varía de una venta a otra",
+      "cita": "No es posible elegir el número de cuotas, pero dependiendo del producto que compres, pueden aplicar planes de pago con diferente cantidad de cuotas.",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f4",
+      "titulo": "Cashea — Conviértete en nuestro aliado (comercios)",
+      "url": "https://www.cashea.app/comercios",
+      "dato": "El comprador paga una parte en la caja del comercio y financia el resto; Cashea adelanta las cuotas cada semana y cobra 2% o 5% de servicio tecnológico más 2% a 4% por el adelanto",
+      "cita": "El 2% o el 5% de cada venta con Cashea, según tu tipo de negocio.",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f5",
+      "titulo": "Cashea — ¿Cómo funciona Cashea para comercios?",
+      "url": "https://www.cashea.app/preguntas-frecuentes/c/como-funciona-cashea-para-comercios",
+      "dato": "Cashea asume el riesgo de impago: si el cliente no paga sus cuotas, Cashea le paga igual al comercio",
+      "cita": "¡Ninguno! Cashea asume todos los riesgos relacionados con posibles impagos y fraudes",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f6",
+      "titulo": "Cashea — Portal Web de Aliados",
+      "url": "https://www.cashea.app/preguntas-frecuentes/c/portal-web-de-aliados",
+      "dato": "El portal de aliados muestra el historial de transacciones y el historial de pagos que Cashea le hizo al comercio, y se puede descargar en CSV y PDF",
+      "cita": "Adicionalmente podrás conseguir el historial de pagos hechos por Cashea al comercio, saldo a favor y otros detalles.",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f7",
+      "titulo": "SUMAR.SI (SUMIF) — Ayuda de Editores de Documentos de Google",
+      "url": "https://support.google.com/docs/answer/3093583?hl=es",
+      "dato": "La sintaxis de la suma condicional en Hojas de cálculo de Google: SUMAR.SI en español con punto y coma, SUMIF en inglés con coma",
+      "cita": "SUMAR.SI(intervalo; criterio; [intervalo_suma])",
+      "verificado": "2026-12-07",
+      "oficial": true
+    }
+  ],
+  "herramientas": {
+    "cashea": {
+      "nombre": "Cashea",
+      "logo": "logos/cashea.png",
+      "fondo": "#FFFFFF"
+    },
+    "googlesheets": {
+      "nombre": "googlesheets",
+      "logo": "logos/googlesheets.svg",
+      "fondo": "#FFFFFF"
+    }
+  },
+  "pdf": "cashea-plantilla-de-ventas-por-cobrar.pdf",
+  "fecha": "2026-12-08",
+  "video": "https://www.instagram.com/reel/DgstRPvBmii/",
+  "origen": {
+    "material": "2026-10-31-2",
+    "version": 1
+  }
+}
