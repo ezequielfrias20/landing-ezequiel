@@ -1,0 +1,337 @@
+{
+  "contenido": {
+    "id": "2026-10-31-13",
+    "version": 1,
+    "guion_hash": "sha256:6e20c822b3050961ee133853a4b873b5d2c1f247c66c4f595379e0a0a0f92e04",
+    "generado": "2026-12-07T16:55:00Z",
+    "verificado": "2026-12-07",
+    "formato": "plantilla",
+    "promesa": "la guía para instalarla y el orden de las 11 skills",
+    "palabra": "REHACER",
+    "nombre_pdf": "replica-skill-11-skills-para-rehacer-apps",
+    "portada": {
+      "titulo": "Rehaz la app que pagas cada mes",
+      "acento": "la guía y el orden de las once skills",
+      "subtitulo": "Los comandos exactos para instalar Replica Skill, qué hace cada una de sus once skills, en qué orden se corren y qué no copia nunca.",
+      "herramientas": [
+        "claude",
+        "github",
+        "python"
+      ]
+    },
+    "te_llevas": {
+      "puntos": [
+        "Los **comandos exactos** para instalar las once skills, de las tres formas que acepta el repo.",
+        "El **orden** en que se corren, de `/replica-recon` a `/replica-deploy`, y qué hace cada una.",
+        "La skill que lee las **reseñas reales** de una app y te dice qué arreglar en tu versión."
+      ],
+      "tiempo": "15 minutos",
+      "empieza_por": "Los comandos de la sección 02"
+    },
+    "secciones": [
+      {
+        "id": "s1",
+        "titulo": "Qué te vas a instalar",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Una skill no es un programa: es una carpeta de instrucciones que Claude lee."
+          },
+          {
+            "tipo": "herramienta",
+            "slug": "github",
+            "nombre": "Replica Skill",
+            "que_hace": "Once skills para Claude Code que estudian una app y construyen la tuya.",
+            "precio": "Gratis, licencia MIT",
+            "url": "https://github.com/Jakeschincariol/replica-skill",
+            "fuente": "f1"
+          },
+          {
+            "tipo": "dato",
+            "valor": "11.757",
+            "texto": "estrellas en GitHub el 7 de diciembre de 2026, y 2.144 copias del repo.",
+            "fuente": "f2"
+          },
+          {
+            "tipo": "dato",
+            "valor": "1",
+            "texto": "commit en todo el repo, del 3 de octubre. Si se rompe, lo arreglas tú.",
+            "fuente": "f6"
+          },
+          {
+            "tipo": "micro",
+            "texto": "Abre el repo y lee la tabla «The eleven». Son 5 minutos."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "titulo": "Instala las once skills",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Elige una de las tres formas. La primera no pide saber nada de terminal."
+          },
+          {
+            "tipo": "pasos",
+            "items": [
+              {
+                "texto": "Lo más simple: pégale esto a Claude, tal cual, en una conversación nueva.",
+                "codigo": "https://github.com/Jakeschincariol/replica-skill\n\ninstall skill"
+              },
+              {
+                "texto": "O como plugin, dentro de Claude Code: agregas el repo y luego el paquete.",
+                "codigo": "/plugin marketplace add Jakeschincariol/replica-skill\n/plugin install replica-skill@replica-skill"
+              },
+              {
+                "texto": "O copia las carpetas a mano. Así quedan `/replica-recon` y no `/replica-skill:replica-recon`.",
+                "codigo": "git clone https://github.com/Jakeschincariol/replica-skill.git\ncp -r replica-skill/replica-* ~/.claude/skills/"
+              }
+            ]
+          },
+          {
+            "tipo": "pagina"
+          },
+          {
+            "tipo": "captura",
+            "archivo": "repo-replica-skill.png",
+            "pie": "El repo en GitHub: una carpeta por skill. Arriba, el único commit.",
+            "fuente": "f5"
+          },
+          {
+            "tipo": "dato",
+            "valor": "2",
+            "texto": "comandos y las tienes: `/plugin marketplace add` acepta el repo como `owner/repo`.",
+            "fuente": "f3"
+          },
+          {
+            "tipo": "micro",
+            "texto": "Escribe `/` en Claude Code. Si ves los once nombres que empiezan con `replica`, quedó."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "titulo": "El orden de las once",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Córrelas en orden. Cada una lee lo que escribió la anterior, en una carpeta `replica/` de tu proyecto."
+          },
+          {
+            "tipo": "comparativa",
+            "columnas": [
+              "Skill",
+              "Qué hace"
+            ],
+            "filas": [
+              [
+                "`/replica-recon`",
+                "Estudia la app: pantallas, flujos y datos. Solo lo público y tu cuenta."
+              ],
+              [
+                "`/replica-architect`",
+                "Elige el stack, la base de datos y la API de tu versión."
+              ],
+              [
+                "`/replica-design`",
+                "Rehace colores, tipografía, espaciado y componentes, con tus assets."
+              ],
+              [
+                "`/replica-build`",
+                "Construye la app pantalla por pantalla."
+              ],
+              [
+                "`/replica-backend`",
+                "Login, base de datos, pagos e integraciones."
+              ],
+              [
+                "`/replica-test`",
+                "Recorre cada flujo haciendo clic y busca errores."
+              ]
+            ]
+          },
+          {
+            "tipo": "pagina"
+          },
+          {
+            "tipo": "comparativa",
+            "columnas": [
+              "Skill",
+              "Qué hace"
+            ],
+            "filas": [
+              [
+                "`/replica-diff`",
+                "Compara tu versión con la original: un puntaje y qué falta."
+              ],
+              [
+                "`/replica-entrepreneur`",
+                "Lee lo que los usuarios odian y lo vuelve arreglos y ángulo de venta."
+              ],
+              [
+                "`/replica-brand`",
+                "Le pone nombre y marca nuevos, para que sea tuya."
+              ],
+              [
+                "`/replica-launch`",
+                "Landing, precios y ficha para la App Store."
+              ],
+              [
+                "`/replica-deploy`",
+                "La publica en tu propio dominio."
+              ]
+            ]
+          },
+          {
+            "tipo": "ojo",
+            "texto": "ninguna hace magia. Lo que trabaja es Claude, y el resultado depende de lo que le pidas en cada paso."
+          },
+          {
+            "tipo": "micro",
+            "texto": "Corre solo `/replica-recon` con el link de una app que uses. Te dice de una si es cosa de semanas."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "titulo": "La skill que lee las reseñas",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Corre `/replica-entrepreneur` antes que nada si quieres vender tu versión. Lee las reseñas reales."
+          },
+          {
+            "tipo": "ejemplo",
+            "titulo": "Una app de agendas, según el README",
+            "etiquetas": [
+              "Lo que odian",
+              "Lo que construyes"
+            ],
+            "antes": "140 reseñas en la App Store, G2, Capterra y Reddit. El precio sube por cada persona del equipo, no manda recordatorios por mensaje y los invitados se confunden con la zona horaria.",
+            "despues": "Precio plano, recordatorios por SMS y un paso que confirma la zona horaria. Ángulo de venta: links para agendar, para equipos chicos que odian pagar por asiento."
+          },
+          {
+            "tipo": "ojo",
+            "texto": "no inventa reseñas. Cada frase sale de una fila que tú le diste, con su link, y marca como flojo el tema con menos de tres reseñas."
+          },
+          {
+            "tipo": "micro",
+            "texto": "Córrela con una app que ya pagas. En 10 minutos sabes si vale la pena rehacerla."
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "titulo": "Lo que no copia",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Lee la letra chica antes de publicar nada. El repo se pone cuatro límites y las skills los hacen cumplir."
+          },
+          {
+            "tipo": "checklist",
+            "items": [
+              "Rehace funciones y flujos en limpio. **Nunca** el código, los logos, las marcas ni los textos de la otra app.",
+              "Solo lee lo público y tu propia cuenta. No entra detrás del login de nadie ni se salta un muro de pago.",
+              "Obliga a cambiar de marca: `/replica-deploy` no publica hasta que el barrido sale limpio.",
+              "Clonar es las funciones, no el catálogo. Puedes rehacer el reproductor de una app de música; su catálogo no."
+            ]
+          },
+          {
+            "tipo": "micro",
+            "texto": "Antes de enseñarle tu versión a alguien, corre el barrido de `/replica-brand`."
+          }
+        ]
+      }
+    ],
+    "despues": {
+      "titulo": "Lo difícil empieza cuando ya funciona",
+      "texto": "Claude te deja una app corriendo en tu computadora. Eso es la mitad.\n\nLa otra mitad es lo que nadie te cuenta: el dominio, los pagos de verdad, los correos que salen solos y la base de datos que aguanta cuando entran cien personas a la vez. Y ojo: rehacer la app no te saca de pagar. Sigues pagando Claude, el hosting y las integraciones con tus propias llaves. Lo que cambia es que el software es tuyo.\n\nDespués viene la pregunta de siempre: quién la arregla cuando se rompe un martes a las once de la noche."
+    },
+    "cierre": {
+      "titulo": "¿Lo quieres funcionando en tu negocio?",
+      "texto": "Agenda una llamada y vemos qué de lo que pagas cada mes conviene rehacer, qué conviene seguir pagando y cómo se sostiene lo que armes."
+    }
+  },
+  "fuentes": [
+    {
+      "id": "f1",
+      "titulo": "The Replica skill · README",
+      "url": "https://raw.githubusercontent.com/Jakeschincariol/replica-skill/main/README.md",
+      "dato": "Las once skills y qué hace cada una, el orden en que se corren, los comandos de instalación, Python 3.8 o más nuevo, licencia MIT y la letra chica de lo que no copia",
+      "cita": "Run them in order. Each one reads what the last one wrote, in a `replica/` folder in your project.",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f2",
+      "titulo": "Jakeschincariol/replica-skill · API de GitHub",
+      "url": "https://api.github.com/repos/Jakeschincariol/replica-skill",
+      "dato": "11.757 estrellas y 2.144 forks el 7 de diciembre de 2026; licencia MIT; creado el 3 de octubre de 2026 y sin código nuevo desde ese día",
+      "cita": "\"stargazers_count\": 11757, \"forks_count\": 2144, \"created_at\": \"2026-10-03T12:07:49Z\", \"pushed_at\": \"2026-10-03T12:07:53Z\"",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f3",
+      "titulo": "Install and manage plugins · Claude Code",
+      "url": "https://code.claude.com/docs/en/plugins/install",
+      "dato": "La forma exacta de los comandos: /plugin marketplace add acepta un repo de GitHub como owner/repo, y los plugins se instalan con /plugin install <plugin>@<marketplace>. Las skills de un plugin quedan como /<plugin>:<skill>",
+      "cita": "its plugins appear on the Discover tab and install with /plugin install <plugin>@<marketplace> in a session",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f4",
+      "titulo": "Extend Claude with skills · Claude Code",
+      "url": "https://code.claude.com/docs/en/skills",
+      "dato": "Qué es una skill y dónde vive: ~/.claude/skills/<skill-name>/SKILL.md para todas tus carpetas, .claude/skills/ para un solo proyecto",
+      "cita": "Skills extend what Claude can do. Create a SKILL.md file with instructions, and Claude adds it to its toolkit. Claude uses skills when relevant, or you can invoke one directly with /skill-name.",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f5",
+      "titulo": "Jakeschincariol/replica-skill en GitHub",
+      "url": "https://github.com/Jakeschincariol/replica-skill",
+      "dato": "La captura del repo: las once carpetas replica-*, las 11,8 mil estrellas, el único commit y la licencia MIT",
+      "cita": "Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT.",
+      "verificado": "2026-12-07",
+      "oficial": true
+    },
+    {
+      "id": "f6",
+      "titulo": "Commits de replica-skill · API de GitHub",
+      "url": "https://api.github.com/repos/Jakeschincariol/replica-skill/commits",
+      "dato": "El repo tiene un solo commit, del 3 de octubre de 2026",
+      "cita": "\"date\": \"2026-10-03T12:07:14Z\", \"message\": \"The Replica skill: 11 Claude skills, v1.0\"",
+      "verificado": "2026-12-07",
+      "oficial": true
+    }
+  ],
+  "herramientas": {
+    "claude": {
+      "nombre": "Claude",
+      "logo": "logos/claude.svg",
+      "fondo": "#FFFFFF"
+    },
+    "github": {
+      "nombre": "GitHub",
+      "logo": "logos/github.svg",
+      "fondo": "#FFFFFF"
+    },
+    "python": {
+      "nombre": "python",
+      "logo": "logos/python.svg",
+      "fondo": "#FFFFFF"
+    }
+  },
+  "pdf": "replica-skill-11-skills-para-rehacer-apps.pdf",
+  "fecha": "2026-12-07",
+  "video": "https://www.instagram.com/reel/DgrAeo_oHvV/",
+  "origen": {
+    "material": "2026-10-31-13",
+    "version": 1
+  }
+}
