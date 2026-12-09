@@ -1,0 +1,310 @@
+{
+  "contenido": {
+    "id": "2026-10-31-20",
+    "version": 1,
+    "guion_hash": "sha256:2135d7427b700ec42f393690f9c126bf8416e5b034b355fc37c6a39f5eca799b",
+    "generado": "2026-12-09T14:10:58Z",
+    "verificado": "2026-12-09",
+    "formato": "plantilla",
+    "promesa": "la guía para armar tu primer tablero con Claude",
+    "palabra": "TABLERO",
+    "nombre_pdf": "claude-data-tu-primer-tablero",
+    "portada": {
+      "titulo": "Tu primer tablero con Claude",
+      "acento": "en una sola pregunta",
+      "subtitulo": "Conecta dónde viven tus números, pide el tablero en español y comprueba de dónde salió cada dato antes de creerle.",
+      "herramientas": [
+        "claude",
+        "googlebigquery",
+        "snowflake",
+        "databricks",
+        "clickhouse"
+      ]
+    },
+    "te_llevas": {
+      "puntos": [
+        "La **pregunta exacta** que le pegas a Claude para que arme el tablero.",
+        "Dónde conectas tus datos, con el nombre real de cada menú.",
+        "Cómo ver la consulta detrás de cada número antes de llevarlo a una reunión."
+      ],
+      "tiempo": "15 minutos",
+      "empieza_por": "La pregunta de la sección 03"
+    },
+    "secciones": [
+      {
+        "id": "s1",
+        "titulo": "Entiende qué arma Claude con tus datos",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Deja de pedirle el reporte a alguien. Preguntas en español y Claude escribe la consulta por ti."
+          },
+          {
+            "tipo": "herramienta",
+            "slug": "claude",
+            "nombre": "Claude Data (antes Claude Dashboards)",
+            "que_hace": "Convierte una pregunta normal sobre los datos de tu empresa en un tablero con sus gráficos. Salió en octubre como Dashboards y ya cambió de nombre; los tableros viejos siguen funcionando.",
+            "precio": "Incluido en Pro, Max, Ultra, Team y Enterprise",
+            "url": "https://support.claude.com/en/articles/17454700-get-started-with-claude-data",
+            "fuente": "f1"
+          },
+          {
+            "tipo": "dato",
+            "valor": "5",
+            "texto": "plataformas de datos nombra Anthropic: Amazon Redshift, BigQuery, ClickHouse, Databricks y Snowflake. También sirven las apps que ya tienes conectadas, como Salesforce.",
+            "fuente": "f2"
+          },
+          {
+            "tipo": "micro",
+            "texto": "Abre tu Claude y mira en qué plan estás. En el gratis esto no aparece."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "titulo": "Conecta de dónde salen tus números",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Claude no adivina: primero le das acceso a donde ya viven tus datos."
+          },
+          {
+            "tipo": "pasos",
+            "items": [
+              {
+                "texto": "Entra a Claude en la web y abre **Customize > Connectors**.",
+                "codigo": "claude.ai/customize/connectors"
+              },
+              {
+                "texto": "Toca el **+** al lado de Connectors y busca tu base de datos o tu app."
+              },
+              {
+                "texto": "Dale a **Connect** y entra con tu cuenta."
+              }
+            ]
+          },
+          {
+            "tipo": "ojo",
+            "texto": "Claude entra con tus permisos. Lo que tú no ves ahí, el tablero tampoco."
+          },
+          {
+            "tipo": "micro",
+            "texto": "Conecta hoy una sola fuente: la que te dice cuánto vendiste."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "titulo": "Pide el tablero en una sola pregunta",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Copia esta pregunta, cambia lo que está entre llaves y pégala en un chat normal de Claude."
+          },
+          {
+            "tipo": "prompt",
+            "titulo": "Mi primer tablero",
+            "texto": "Arma un tablero con los datos de {{mi fuente conectada}}.\nQuiero responder esto: {{cuánto vendió cada sucursal este mes}}.\nCompáralo contra el mes pasado.\nUsa la tabla o la app {{nombre exacto}}.\nUn gráfico por idea, con el título en español.\nDebajo de cada uno, dime en una frase qué está contando.\nSi un dato no está en la fuente, dímelo en vez de estimarlo."
+          },
+          {
+            "tipo": "pagina"
+          },
+          {
+            "tipo": "pasos",
+            "items": [
+              {
+                "texto": "Si prefieres no escribirlo en el chat, abre la pestaña **Artifacts**. Con el diseño nuevo: **Library**, botón **New** y **More**."
+              },
+              {
+                "texto": "Elige la plantilla **Data**."
+              },
+              {
+                "texto": "Describe el tablero con la misma pregunta de la página anterior."
+              }
+            ]
+          },
+          {
+            "tipo": "ejemplo",
+            "titulo": "La misma idea, dos resultados",
+            "etiquetas": [
+              "Lo que casi todos piden",
+              "Lo que da un tablero útil"
+            ],
+            "antes": "Hazme un gráfico de ventas.",
+            "despues": "¿Cómo se comparan las ventas de este mes por sucursal contra el mes pasado?"
+          },
+          {
+            "tipo": "micro",
+            "texto": "Pega la pregunta con una métrica tuya. Tal cual está, ya funciona."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "titulo": "Comprueba el número antes de creerle",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Antes de llevar un gráfico a una reunión, abre su consulta y mira qué está contando de verdad."
+          },
+          {
+            "tipo": "pasos",
+            "items": [
+              {
+                "texto": "Haz clic en el número o en el gráfico para ver la consulta que escribió Claude."
+              },
+              {
+                "texto": "Mira la fecha de actualización: cada gráfico dice cuándo se consultaron sus datos."
+              },
+              {
+                "texto": "Si no cuenta lo que querías, dile qué cambiar: «agrega un filtro por región» o «ponlo por semana»."
+              }
+            ]
+          },
+          {
+            "tipo": "ojo",
+            "texto": "no se actualiza en horario fijo. Claude vuelve a consultar cuando alguien abre el tablero y toca hacerlo, o cuando tú le das a **Refresh data**."
+          },
+          {
+            "tipo": "pagina"
+          },
+          {
+            "tipo": "captura",
+            "archivo": "soporte-claude-data.png",
+            "pie": "La guía oficial: los planes, el cambio de nombre y qué muestra cada gráfico.",
+            "fuente": "f1"
+          },
+          {
+            "tipo": "checklist",
+            "items": [
+              "El gráfico cuenta lo mismo que tú entiendes por esa métrica.",
+              "El total cuadra con un número que ya conocías."
+            ]
+          },
+          {
+            "tipo": "micro",
+            "texto": "Abre un gráfico y lee su consulta. Si no la entiendes, pídele a Claude que te la explique."
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "titulo": "Compártelo sin regalar tus accesos",
+        "bloques": [
+          {
+            "tipo": "haz",
+            "texto": "Cada tablero empieza privado. Lo abres, haces clic en **Share** y eliges con quién: tu equipo o gente de fuera."
+          },
+          {
+            "tipo": "comparativa",
+            "columnas": [
+              "",
+              "Normal",
+              "Compartir en vivo"
+            ],
+            "filas": [
+              [
+                "Con qué conexión",
+                "La de cada quien",
+                "La tuya, para todos"
+              ],
+              [
+                "Qué alcanza a ver",
+                "Solo lo suyo",
+                "También lo que no es suyo"
+              ]
+            ]
+          },
+          {
+            "tipo": "ojo",
+            "texto": "compartir en vivo está en beta y corre con tu acceso. Revisa qué muestra el tablero antes de pasar el link."
+          },
+          {
+            "tipo": "micro",
+            "texto": "Comparte tu primer tablero con una sola persona y pídele que te diga qué no entiende."
+          }
+        ]
+      }
+    ],
+    "despues": {
+      "titulo": "Cuando el tablero deja de ser un experimento",
+      "texto": "Armar uno es cosa de una tarde. El problema llega después.\n\nLos números de un negocio viven repartidos: el punto de venta por un lado, la planilla de la administradora por otro, los pedidos de WhatsApp por otro. Claude consulta lo que ya está conectado y ordenado. No junta lo que nunca se juntó.\n\nY un tablero que nadie abre no sirve. Hace falta que los datos lleguen solos a un mismo lugar, que alguien revise cada lunes, que te avise cuando un número se sale de rango y que nada de eso dependa de tu usuario."
+    },
+    "cierre": {
+      "titulo": "¿Lo quieres funcionando en tu negocio?",
+      "texto": "Agenda una llamada y vemos de dónde salen hoy tus números y qué hace falta para que ese tablero se arme solo."
+    }
+  },
+  "fuentes": [
+    {
+      "id": "f1",
+      "titulo": "Get started with Claude Data",
+      "url": "https://support.claude.com/en/articles/17454700-get-started-with-claude-data",
+      "dato": "Claude Data (antes Claude Dashboards) está en los planes Pro, Max, Ultra, Team y Enterprise; cada gráfico muestra su consulta y cuándo se actualizó; no se refresca en horario fijo; los tableros empiezan privados y se comparten con «Share»; compartir en vivo está en beta y corre con el acceso de quien comparte",
+      "cita": "Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. Certified queries and live sharing are in beta.",
+      "verificado": "2026-12-09",
+      "oficial": true
+    },
+    {
+      "id": "f2",
+      "titulo": "Build live dashboards and animate explainers with Claude",
+      "url": "https://claude.com/resources/articles/dashboards-and-motion",
+      "dato": "Anuncio del 8 de octubre de 2026: se conecta a una plataforma de datos como Amazon Redshift, BigQuery, ClickHouse, Databricks o Snowflake, o a una app conectada como Salesforce",
+      "cita": "such as Amazon Redshift, BigQuery, ClickHouse, Databricks, or Snowflake, and ask a question in plain language.",
+      "verificado": "2026-12-09",
+      "oficial": true
+    },
+    {
+      "id": "f3",
+      "titulo": "Use connectors to extend Claude's capabilities",
+      "url": "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp",
+      "dato": "Los conectores se agregan en Customize > Connectors; cada persona autentica su propia cuenta y Claude entra con los permisos de esa cuenta",
+      "cita": "granting Claude permission to access and potentially modify data within that service based on your account permissions",
+      "verificado": "2026-12-09",
+      "oficial": true
+    },
+    {
+      "id": "f4",
+      "titulo": "What are artifacts and how do I use them?",
+      "url": "https://support.claude.com/en/articles/17153992-artifacts",
+      "dato": "Los artifacts empiezan privados y cada persona conecta sus propias apps, incluso en uno compartido; la plantilla Data no está en el plan Free",
+      "cita": "Everyone connects their own apps, even when using a shared or published artifact.",
+      "verificado": "2026-12-09",
+      "oficial": true
+    }
+  ],
+  "herramientas": {
+    "claude": {
+      "nombre": "Claude",
+      "logo": "logos/claude.svg",
+      "fondo": "#FFFFFF"
+    },
+    "googlebigquery": {
+      "nombre": "googlebigquery",
+      "logo": "logos/googlebigquery.svg",
+      "fondo": "#FFFFFF"
+    },
+    "snowflake": {
+      "nombre": "snowflake",
+      "logo": "logos/snowflake.svg",
+      "fondo": "#FFFFFF"
+    },
+    "databricks": {
+      "nombre": "databricks",
+      "logo": "logos/databricks.svg",
+      "fondo": "#FFFFFF"
+    },
+    "clickhouse": {
+      "nombre": "clickhouse",
+      "logo": "logos/clickhouse.svg",
+      "fondo": "#FFFFFF"
+    }
+  },
+  "pdf": "claude-data-tu-primer-tablero.pdf",
+  "fecha": "2026-12-09",
+  "video": "https://www.instagram.com/reel/DgvSH9FSuI9/",
+  "origen": {
+    "material": "2026-10-31-20",
+    "version": 1
+  }
+}
